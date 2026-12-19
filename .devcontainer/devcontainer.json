@@ -1,0 +1,20 @@
+{
+  "name": "DSH Codespace",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    }
+  },
+  "forwardPorts": [
+    3080
+  ],
+  "portsAttributes": {
+    "3080": {
+      "label": "DSH WebUI",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm install -g @deepseek-ai/dsh",
+  "postStartCommand": "bash -lc 'nohup dsh --profile web --host 0.0.0.0 --port 3080 --no-open > /tmp/dsh-web.log 2>&1 &'"
+}
